@@ -1,0 +1,16 @@
+[project]
+name = "launch-nav-sim"
+version = "0.1.0"
+description = "GNSS/IMU navigation for a launch trajectory, impact-point flight-safety check and ESP32 hardware test"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E702", "E731"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

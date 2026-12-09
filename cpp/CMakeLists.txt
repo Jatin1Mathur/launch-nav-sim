@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(afts_core CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+add_executable(parity_cli parity_cli.cpp)

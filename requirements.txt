@@ -1,0 +1,6 @@
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pyserial>=3.5
+pytest>=8
+ruff>=0.5

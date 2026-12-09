@@ -1,0 +1,61 @@
+{
+  "navigation": {
+    "runs": 100,
+    "pos_rms_m": 0.75,
+    "pos_p997_m": 1.68,
+    "vel_rms_mps": 0.031,
+    "theta_rms_deg": 0.0556,
+    "outage_s": 10.0,
+    "outage_end_err_mean_m": 1.12,
+    "outage_end_err_max_m": 3.54,
+    "nees_mean": 5.04,
+    "nees_95_interval": [
+      4.4,
+      5.64
+    ],
+    "nees_frac_epochs_in_interval": 0.999,
+    "nis_mean": 4.0,
+    "ins_only_err_at_outage_end_mean_m": 671.2,
+    "ins_only_err_final_mean_m": 4753.9,
+    "requirements": {
+      "REQ-NAV-01": {
+        "limit_m": 10.0,
+        "value_m": 1.68,
+        "pass": true
+      },
+      "REQ-NAV-02": {
+        "limit_m": 25.0,
+        "value_m": 3.54,
+        "pass": true
+      },
+      "REQ-NAV-03": {
+        "interval": [
+          4.4,
+          5.64
+        ],
+        "value": 5.04,
+        "pass": true
+      }
+    }
+  },
+  "flight_safety": {
+    "nominal_runs": 100,
+    "false_terminations": 0,
+    "failure_runs": 100,
+    "failures_leaving_corridor": 78,
+    "missed_terminations": 0,
+    "terminations_before_true_exit": 0,
+    "delay_after_true_exit_s": {
+      "mean": 0.2,
+      "max": 0.3
+    },
+    "requirements": {
+      "REQ-AFTS-01 no false termination": {
+        "pass": true
+      },
+      "REQ-AFTS-02 every corridor exit terminated within 0.5 s": {
+        "pass": true
+      }
+    }
+  }
+}

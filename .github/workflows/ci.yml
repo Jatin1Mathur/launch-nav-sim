@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - name: C++ core builds with strict warnings
+        run: cmake -S cpp -B build && cmake --build build
+      - run: python -m pytest -q
+      - name: Requirement check (20 nav + 40 safety Monte Carlo runs)
+        run: python -m scripts.run_all --quick
+      - name: Emulated hardware test with link fault injection
+        run: python -m scripts.hil_host --emulate --failure 50,5 --corrupt 1e-3
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt platformio
+      - run: python -m scripts.gen_corridor
+      - name: Build ESP32 firmware
+        run: pio run -d firmware/esp32_afts
